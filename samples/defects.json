@@ -1,0 +1,76 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "demo-agent",
+      "bom-ref": "app"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "lib-a",
+      "bom-ref": "dup",
+      "modelCard": {
+        "bom-ref": "card-1"
+      }
+    },
+    {
+      "type": "library",
+      "name": "lib-b",
+      "bom-ref": "dup",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "alg": "SHA-999",
+          "content": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "model-a",
+      "bom-ref": "urn:cdx:made-up/1"
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "model-b",
+      "bom-ref": "model-b",
+      "modelCard": {
+        "bom-ref": "card-1"
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "svc",
+      "bom-ref": "svc"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app",
+      "dependsOn": [
+        "dup",
+        "missing-part",
+        "urn:cdx:other/2:x"
+      ],
+      "provides": [
+        "nothing"
+      ]
+    },
+    {
+      "ref": "ghost"
+    }
+  ]
+}

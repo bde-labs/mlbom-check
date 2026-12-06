@@ -1,0 +1,86 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "demo-agent",
+      "bom-ref": "app"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "demo-lib",
+      "bom-ref": "lib",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "demo-inner",
+          "bom-ref": "lib-inner",
+          "hashes": [
+            {
+              "alg": "SHA-1",
+              "content": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "demo-model",
+      "bom-ref": "model",
+      "modelCard": {
+        "bom-ref": "model-card"
+      },
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "demo-service",
+      "bom-ref": "svc",
+      "services": [
+        {
+          "name": "demo-sub",
+          "bom-ref": "svc-sub"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app",
+      "dependsOn": [
+        "lib",
+        "model",
+        "svc"
+      ]
+    },
+    {
+      "ref": "lib",
+      "dependsOn": [
+        "lib-inner"
+      ]
+    },
+    {
+      "ref": "model",
+      "provides": [
+        "svc-sub"
+      ]
+    }
+  ]
+}
